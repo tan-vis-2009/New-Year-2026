@@ -12,26 +12,19 @@
     <div class="stage" id="stage">
         <!-- Heart Stage -->
         <div class="heart-container" id="heartContainer">
-            <!-- Better heart shape -->
             <svg class="heartbeat" id="heart" viewBox="0 0 50 50">
                 <path d="M25 39.7l-0.6-0.5C11.5 28.7 8 25 8 19c0-5 4-9 9-9 4.1 0 6.4 2.3 8 4.1 1.6-1.8 3.9-4.1 8-4.1 5 0 9 4 9 9 0 6-3.5 9.7-16.4 20.2l-0.6 0.5z" fill="#e91e63"/>
             </svg>
         </div>
 
-        <!-- Notes & Gift Stage -->
-        <div class="notes-stage hidden" id="notesStage">
-            <!-- Center group for notes + gift -->
-            <div class="notes-gift-center">
-                <div class="gift-container" id="giftContainer">
-                    <img src="GIFT.png" alt="Gift" class="gift-image" id="gift">
-                    <div class="gift-label">Open!</div>
-                </div>
-
-                <!-- Notes stacked over gift -->
-                <div class="note" id="note1">Stress</div>
-                <div class="note" id="note2">Anxiety</div>
-                <div class="note" id="note3">Pressure</div>
-                <div class="note" id="note4">Overthinking</div>
+        <!-- Gift Button Stage -->
+        <div class="gift-stage hidden" id="giftStage">
+            <div class="gift-container">
+                <!-- CHANGE THIS HREF TO YOUR LINK -->
+                <a href="index1.html" class="gift-button" id="giftButton" target="_blank">
+                    <img src="GIFT.png" alt="Gift" class="gift-image">
+                    <span class="gift-text">Open!</span>
+                </a>
             </div>
         </div>
 

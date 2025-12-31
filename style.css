@@ -4,16 +4,15 @@
     box-sizing: border-box;
 }
 
-/* Base */
 body {
     font-family: 'Comic Sans MS', cursive, sans-serif;
     height: 100vh;
     overflow: hidden;
-    background: #f7f0da;
+    background: #ffd1e6;   /* soft pink */
     position: relative;
 }
 
-/* Stronger wrinkled / paper effect */
+/* Wrinkled paper texture */
 .paper-overlay {
     position: fixed;
     inset: 0;
@@ -79,7 +78,7 @@ body::before {
     50% { transform: scale(1.2); }
 }
 
-/* Heart expand & fade */
+/* Heart expand */
 .heart-expand {
     animation: expandFade 2s ease-out forwards;
 }
@@ -99,8 +98,8 @@ body::before {
     }
 }
 
-/* Notes + Gift stage */
-.notes-stage {
+/* Gift Button Stage */
+.gift-stage {
     width: 100%;
     height: 100%;
     display: flex;
@@ -108,81 +107,46 @@ body::before {
     align-items: center;
 }
 
-.notes-gift-center {
-    position: relative;
-    width: min(320px, 90vw);
-    height: min(360px, 80vh);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Gift centered */
 .gift-container {
-    position: absolute;
-    left: 50%;
-    bottom: 15%;
-    transform: translateX(-50%);
-    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+.gift-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gift-button:hover {
+    transform: translateY(-8px) scale(1.05);
 }
 
 .gift-image {
     width: 130px;
     height: auto;
     display: block;
-    cursor: pointer;
-    filter: drop-shadow(0 6px 16px rgba(0,0,0,0.4));
-    transition: transform 0.25s ease;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.4));
+    border-radius: 12px;
 }
 
-.gift-image.enabled:hover {
-    transform: translateY(-6px) scale(1.05);
-}
-
-.gift-label {
-    margin-top: 6px;
-    padding: 4px 10px;
-    background: #222;
-    color: #fff;
-    border-radius: 999px;
-    font-size: 12px;
+.gift-text {
+    margin-top: 12px;
+    padding: 8px 20px;
+    background: linear-gradient(145deg, #e74c3c, #c0392b);
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
     font-weight: bold;
     letter-spacing: 1px;
-}
-
-/* Notes stacked over gift */
-.note {
-    position: absolute;
-    width: 160px;
-    height: 90px;
-    background: linear-gradient(145deg, #fff7b0, #ffe27a);
-    border: 3px solid #c79a1b;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 14px;
-    text-align: center;
-    cursor: grab;
-    user-select: none;
-    box-shadow: 4px 4px 14px rgba(0,0,0,0.35);
-    transition: transform 0.2s ease;
-    z-index: 5;
-}
-
-/* Start all notes around center vertically over gift */
-#note1 { top: 10%; left: 50%; transform: translateX(-50%) rotate(-4deg); }
-#note2 { top: 25%; left: 52%; transform: translateX(-50%) rotate(3deg); }
-#note3 { top: 40%; left: 48%; transform: translateX(-50%) rotate(-2deg); }
-#note4 { top: 55%; left: 50%; transform: translateX(-50%) rotate(5deg); }
-
-.note:active {
-    cursor: grabbing;
-    transform: scale(1.03);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
 .hidden {
@@ -250,31 +214,17 @@ body::before {
     margin-top: 20px;
 }
 
-/* Responsive: 6.1–6.5" phones */
+/* Phone 6.1-6.5" */
 @media (max-width: 430px) {
     .heartbeat { width: 120px; height: 120px; }
-    .notes-gift-center {
-        width: 95vw;
-        height: 70vh;
-    }
-    .note {
-        width: 140px;
-        height: 80px;
-        font-size: 12px;
-    }
-    .gift-image {
-        width: 110px;
-    }
+    .gift-image { width: 110px; }
+    .gift-text { font-size: 14px; padding: 6px 16px; }
 }
 
-/* Bigger screens / laptops */
+/* Laptop */
 @media (min-width: 768px) {
     .heartbeat { width: 180px; height: 180px; }
-    .note {
-        width: 190px;
-        height: 110px;
-        font-size: 16px;
-    }
     .gift-image { width: 160px; }
+    .gift-text { font-size: 18px; padding: 10px 24px; }
     .message p { font-size: 32px; }
 }
